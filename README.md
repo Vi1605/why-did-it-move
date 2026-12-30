@@ -29,6 +29,7 @@ pip install -r requirements.txt
 python -m src.generate_data
 python -m src.load_db
 pytest -q
+https://kpi-why-did-it-move.streamlit.app
 ```
 
 ## Data note
