@@ -36,9 +36,22 @@ https://kpi-why-did-it-move.streamlit.app
 
 The data is synthetic, generated with a hidden incident, because real insurer data is confidential.
 
+## Evaluation
+
+I tested the tool on 36 new synthetic scenarios: 24 with a planted price increase and 12 with no incident. Run it with `python -m src.evaluate`.
+
+| Measure | Result |
+|---|---|
+| Incidents detected in their first month | 14 of 24 |
+| Right cause ranked first (incident month given) | 23 of 24 |
+| Scenarios with a false alarm | 1 of 36 |
+
+Detection depends on size: 25% of small (+3 point), 50% of medium (+6) and 100% of large (+10) price increases were caught.
+
 ## Limitations and next steps
 
-- With a threshold of 3.0 the detector raised four false alarms (Sep 2024, Apr 2025, May 2025, Dec 2025) because natural variance in the synthetic data is very low. Requiring a minimum absolute move (for example 1 percentage point) would remove them.
-- Analysis is one dimension at a time. Segments from different dimensions overlap, so contributions must not be added across dimensions. Two-way combinations such as PCW x age band are a next step.
-- No significance test per segment yet.
-- Next: a BigQuery version of the SQL, and a Looker or Power BI dashboard.
+- Smaller incidents are often missed. A problem in one segment may move the overall rate by less than the 2 point minimum.
+- The minimum move rule was chosen on the original dataset to remove its false alarms.
+- Analysis is one dimension at a time. Contributions must not be added across dimensions.
+- All data is synthetic, so results may not carry over to real insurer data.
+- Next: two-way analysis (such as PCW x age band) and segment-level detection.
