@@ -13,7 +13,7 @@ When a KPI such as the renewal rate suddenly moves, analysts spend hours slicing
 
 ## Key result
 
-The data contains a planted incident: from June 2025, price-comparison-website (PCW) customers receive larger premium increases. The tool detected the June 2025 drop (robust z of about -25) and identified **channel = PCW** as the top driver of the -9.1 point move, with no hints given.
+The data contains a planted incident: from June 2025, price-comparison-website (PCW) customers receive larger premium increases. The tool detected the June 2025 drop (robust z of about -25) and identified **channel = PCW** as the top driver of the -9.1 point move, with no hints given.The incident also increases PCW's share of customers, and the tool separates this mix effect from the rate effect.
 
 
 
