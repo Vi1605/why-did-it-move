@@ -54,4 +54,5 @@ Detection depends on size: 25% of small (+3 point), 50% of medium (+6) and 100% 
 - The minimum move rule was chosen on the original dataset to remove its false alarms.
 - Analysis is one dimension at a time. Contributions must not be added across dimensions.
 - All data is synthetic, so results may not carry over to real insurer data.
-- Next: two-way analysis (such as PCW x age band) and segment-level detection.
+- A two-way breakdown of the top driver runs from the terminal (`python -m src.two_way`) but is not in the app yet.
+- Next: segment-level detection, to catch smaller incidents.
